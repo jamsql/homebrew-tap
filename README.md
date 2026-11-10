@@ -13,8 +13,11 @@ or Intel). It needs macOS 11 Big Sur or later.
 brew install --cask jamsql/tap/jam-sql-studio
 ```
 
-This adds the tap and installs the app into `/Applications`. Adding the tap first works too:
-`brew tap jamsql/tap`, then `brew install --cask jam-sql-studio`.
+This adds the tap and installs the app into `/Applications`.
+
+Since Homebrew 6, a tap outside the official ones has to be trusted before Homebrew loads anything from it. The
+command above, with the full name, trusts this one cask and nothing else. If you add the tap first with
+`brew tap jamsql/tap`, run `brew trust --cask jamsql/tap/jam-sql-studio` before `brew install --cask jam-sql-studio`.
 
 ## Upgrade
 
@@ -57,9 +60,14 @@ There is no public issue tracker.
 values into `Casks/jam-sql-studio.rb` and prints the diff. Then check and commit:
 
 ```sh
+brew trust --cask jamsql/tap/jam-sql-studio
 brew style jamsql/tap
 brew audit --cask --online jamsql/tap/jam-sql-studio
+brew livecheck --cask jamsql/tap/jam-sql-studio
 ```
+
+`brew trust` is needed once per machine; without it these commands refuse to load the cask. `brew audit` also needs
+current Command Line Tools for Xcode.
 
 `depends_on :macos` carries no minimum because the app's minimum (macOS 11, from the Electron runtime) is also the
 oldest macOS Homebrew runs on. When a release raises `LSMinimumSystemVersion` above 11, set
