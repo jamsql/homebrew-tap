@@ -19,6 +19,14 @@ Since Homebrew 6, a tap outside the official ones has to be trusted before Homeb
 command above, with the full name, trusts this one cask and nothing else. If you add the tap first with
 `brew tap jamsql/tap`, run `brew trust --cask jamsql/tap/jam-sql-studio` before `brew install --cask jam-sql-studio`.
 
+If Jam SQL Studio is already in `/Applications` from the DMG, Homebrew stops with "there is already an App". Add
+`--adopt` to take over the installed app when it is the version this tap lists, or `--force` to replace it. Your saved
+connections and settings stay either way.
+
+```sh
+brew install --cask --adopt jamsql/tap/jam-sql-studio
+```
+
 ## Upgrade
 
 The app updates itself, so a plain `brew upgrade` leaves it alone. To install the version this tap currently lists
