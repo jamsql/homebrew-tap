@@ -1,9 +1,9 @@
 cask "jam-sql-studio" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.5.10"
-  sha256 arm:   "764a6017298d779cc885c474cf1eda3a3ecd06671d58550e7b069a9d19a0fd2f",
-         intel: "dfed1e7b16ea98732230d94b342c22931598b71c93f2bece4e72b37481c8ef4d"
+  version "1.5.12"
+  sha256 arm:   "9a0bd40f26e890eaa47c19b8061fa7f960c22ff9755a615aa0407a0cdfbb55c6",
+         intel: "835a08af5e124499f65a731da20fc0515a2b459fe522b2f92d21366adba07580"
 
   url "https://downloads.jamsql.com/downloads/JamSQLStudio-#{version}-mac-#{arch}.dmg"
   name "Jam SQL Studio"
